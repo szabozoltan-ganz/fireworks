@@ -304,8 +304,8 @@
                 this.x = Math.random() * (width - 100) + 50;
                 this.y = height + 20;
                 // Lassabb vízszintes és függőleges sebesség
-                this.vx = (Math.random() - 0.5) * 1.5;
-                this.vy = -(Math.random() * 3 + 5.5);
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = -(Math.random() * 3 + 3.5);
                 this.color = colors[Math.floor(Math.random() * colors.length)];
                 this.radius = 6;
                 this.trail = [];
@@ -319,7 +319,7 @@
                 this.x += this.vx;
                 this.y += this.vy;
                 // Kisebb gravitáció a lassabb mozgáshoz
-                this.vy += 0.035;
+                this.vy += 0.02;
 
                 if (this.vy > 1.5 || this.y > height + 50) {
                     this.alive = false;
@@ -359,7 +359,7 @@
                 score += 1;
                 scoreEl.textContent = score;
 
-                if (score === 50 && !finaleTriggered) {
+                if (score === 15 && !finaleTriggered) {
                     triggerFinale();
                 }
             }
